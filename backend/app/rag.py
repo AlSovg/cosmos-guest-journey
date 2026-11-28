@@ -1,6 +1,7 @@
 """RAG: чанки по заголовкам «##» → эмбеддинги → косинус в numpy. Индекс кэшируется в .cache/index.npz."""
 import hashlib
 import json
+import os
 from pathlib import Path
 
 import numpy as np
@@ -42,7 +43,8 @@ def embed(texts, backend):
         global _local
         if _local is None:
             from fastembed import TextEmbedding
-            _local = TextEmbedding(LOCAL_MODEL)
+            threads = int(os.getenv("FASTEMBED_THREADS") or 0) or None
+            _local = TextEmbedding(LOCAL_MODEL, threads=threads)
         vecs = list(_local.embed(texts))
     v = np.array(vecs, dtype=np.float32)
     return v / np.linalg.norm(v, axis=1, keepdims=True)
