@@ -1,0 +1,8 @@
+*
+!package.json
+!package-lock.json
+!nuxt.config.ts
+!tsconfig.json
+!nginx.conf
+!app/
+!app/**
